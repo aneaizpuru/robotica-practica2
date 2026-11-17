@@ -3,3 +3,6 @@ install/
 log/
 __pycache__/
 *.pyc
+
+# Metadatos de Windows que se cuelan al copiar desde WSL
+*Zone.Identifier
