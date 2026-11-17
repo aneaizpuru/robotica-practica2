@@ -1,0 +1,12 @@
+# Practica 2: da al contenedor la camara del portatil.
+# Antes hay que conectar la camara a WSL (ver README de la practica):
+#   usbipd attach --wsl --busid <BUSID>
+#   wsl -d docker-desktop -u root -e /sbin/modprobe uvcvideo
+#   wsl -d docker-desktop -u root -e chmod 666 /dev/video0
+# Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.camara.yml up -d desktop
+# Va en un fichero aparte porque, si /dev/video0 no existe, el contenedor no arranca.
+services:
+  desktop:
+    devices:
+      - /dev/video0:/dev/video0

@@ -128,6 +128,12 @@ RUN apt-get update && apt-get install -y \
          nmap \
          htop
 
+# Practica 2: calibracion de la camara. Capa aparte para no invalidar la cache
+# de la instalacion grande de ROS al reconstruir la imagen.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+         ros-jazzy-camera-calibration && \
+    rm -rf /var/lib/apt/lists/*
+
 RUN pip install --break-system-packages tensorboard
 
 # ur_rtde (solo necesario para la pinza real). En x86 hay rueda precompilada; en ARM
