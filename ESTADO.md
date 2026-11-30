@@ -11,9 +11,11 @@ en el mismo commit y añade una línea al registro del final.
 
 ## Resumen
 
-El entorno está listo y la cámara del portátil funciona dentro de Docker (probado en el portátil de
-Keltse). El paquete `practica2_camera` ya existe, compila y pasa `colcon test`, pero está vacío:
-los cuatro requisitos están sin empezar.
+El paquete `practica2_camera` compila y pasa `colcon test`. El nodo que aplica la calibración
+(T4) está escrito y probado. ⚠️ **Bloqueo:** la cámara del portátil no llega bien a Docker en
+Windows. `usbipd-win` crea `/dev/video0`, pero de cada imagen solo llegan las primeras ~20 filas
+(ver «Cómo arrancar la cámara»). Hay que decidir cómo seguir antes de calibrar (T3) y de hacer T1
+y T2 con imágenes reales.
 
 ## Paquete `practica2_camera`
 
@@ -49,10 +51,10 @@ Nota: 90% requisitos + 10% calidad de código. El enunciado actual no tiene part
 
 | # | Requisito | Tarea | Responsable | Estado |
 |---|-----------|-------|-------------|--------|
-| 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | A (sin asignar) | ⬜ Sin empezar |
-| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | A (sin asignar) | ⬜ Sin empezar |
-| 3 | Calibrar con `camera_calibration` | T3 | B (sin asignar) | ⬜ Sin empezar |
-| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | B (sin asignar) | ⬜ Sin empezar |
+| 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | A · Ane | ⚠️ Bloqueado por la cámara |
+| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | A · Ane | ⬜ Sin empezar |
+| 3 | Calibrar con `camera_calibration` | T3 | B · Keltse | 🟨 Launch listo; falta calibrar (bloqueado por la cámara) |
+| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | B · Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
 
 Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 
@@ -64,11 +66,12 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] Añadir `camera_calibration` a los Dockerfiles (Keltse, 17/11)
 - [x] Añadir `docker-compose.camara.yml` para pasar la webcam al contenedor (Keltse, 17/11)
 - [x] Quitar los ficheros `*:Zone.Identifier` que impedían clonar en Windows (Keltse, 17/11)
-- [x] Cámara funcionando en Docker en el portátil de Keltse (17/11)
+- [ ] ⚠️ Cámara funcionando en Docker en el portátil de Keltse: aparece `/dev/video0`, pero las
+  imágenes llegan cortadas (30/11)
 - [x] Comprobar que la imagen reconstruida trae `camera_calibration` (Keltse, 30/11)
 - [ ] Cámara funcionando en el portátil de Ane
 - [ ] Elegir la cámara de referencia (la que se usa para calibrar y para las 10 imágenes finales)
-- [ ] Decidir quién hace el bloque A y quién el B
+- [x] Decidir quién hace el bloque A y quién el B: A Ane, B Keltse (30/11)
 - [x] Crear el esqueleto del paquete `practica2_camera` (Keltse, 30/11)
 - [ ] Imprimir el tablero de ajedrez, pegarlo en algo rígido y medir el lado del cuadrado
 
@@ -77,10 +80,18 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [ ] **T1** Launch con `usb_cam` + `rqt_image_view`, con la configuración en `config/`
 - [ ] **T2** Nodo `ImageIngestor`: 10 imágenes distintas, umbral justificado midiendo el ruido
 
-### Bloque B · Calibración
+### Bloque B · Calibración (Keltse, rama `feature/calibracion`)
 
-- [ ] **T3** Calibrar con `cameracalibrator` y guardar el YAML en `config/`
-- [ ] **T4** Nodo `ImageUndistorter`: lee K y D, convierte con `cv_bridge`, publica `/image_undistorted`
+- [x] **T3** Launch `calibrar_camara.launch.py` con el tamaño del tablero como argumento
+- [ ] **T3** Calibrar con la cámara de referencia y guardar el `ost.yaml` como
+  `config/camera_calibration.yaml`
+- [x] **T4** Clase `CalibrationParameters`: lee y valida el YAML del calibrador (con tests)
+- [x] **T4** Nodo `ImageUndistorter`: convierte con `cv_bridge`, corrige con
+  `initUndistortRectifyMap` + `remap` y publica `/image_undistorted`
+- [x] **T4** Launch `corregir_distorsion.launch.py` con el nodo y `rqt_image_view`
+- [x] **T4** Probado con la webcam y una calibración inventada: recibe de `/usb_cam/image_raw` y
+  publica la imagen corregida (30/11)
+- [ ] **T4** Probarlo con la calibración real y guardar una comparación original/corregida
 
 ### T5 · Cierre (conjunta)
 
@@ -121,8 +132,13 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 
 | Persona | Sistema | BUSID | ¿Funciona en Docker? |
 |---------|---------|-------|----------------------|
-| Keltse | Windows 11 | `1-6` | ✅ 640×480 `yuyv`, ~27 Hz |
+| Keltse | Windows 11 | `1-6` | ⚠️ Llegan imágenes, pero cortadas: solo las primeras 5–25 filas de 480 |
 | Ane | ? | ? | ⬜ Sin probar |
+
+⚠️ **Problema con `usbipd-win` (30/11):** las webcams envían por transferencias USB isócronas, que
+`usbipd` no reenvía bien a WSL (`dmesg` muestra `vhci_hcd: urb->status -104`). Probado sin éxito:
+`yuyv` y `mjpeg`, 640×480 y 320×240, menos fotogramas por segundo y `uvcvideo quirks=128`. Antes de
+dar la cámara por buena hay que mirar una imagen entera, no solo que el topic publique.
 
 ## Decisiones tomadas
 
@@ -136,6 +152,11 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 - Sin líneas `Co-Authored-By` en los commits: no puede haber contribuidores externos.
 
 ## Preguntas abiertas
+
+- [ ] ⚠️ **Cómo usar la cámara del portátil desde Windows.** Con `usbipd-win` llegan imágenes
+  cortadas. Opciones: Linux nativo (portátil de Ane o arranque desde USB), los PCs del
+  laboratorio, o un puente que capture en Windows y publique en ROS. El puente no usa
+  `usb_cam`, que es el requisito 1, así que habría que preguntar al profesor si lo acepta.
 
 - [x] **Fecha de entrega:** 13/12/2026.
 - [ ] **Hora límite** del 13/12.
@@ -165,3 +186,5 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 | 17/11 | Keltse | Eliminados los ficheros `Zone.Identifier` |
 | 30/11 | Keltse | Creado `ESTADO.md`. Fecha de entrega: 13/12 |
 | 30/11 | Keltse | Esqueleto del paquete `practica2_camera`; `camera_calibration` confirmado en la imagen |
+| 30/11 | Keltse | Reparto: A Ane, B Keltse. T4 hecho (`ImageUndistorter`) y launch de calibración |
+| 30/11 | Keltse | ⚠️ Con `usbipd-win` la webcam da imágenes cortadas: bloquea T1 y T3 con cámara real |
