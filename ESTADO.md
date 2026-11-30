@@ -5,7 +5,8 @@ en el mismo commit y añade una línea al registro del final.
 
 - **Planning completo:** <https://claude.ai/artifact/XwhAGk7mzZ3qnNyAaRYtqp>
 - **Repositorio:** <https://github.com/aneaizpuru/robotica-practica2>
-- **Fecha de entrega:** ⚠️ sin confirmar
+- **Fecha de entrega:** **13/12/2026** (hora sin confirmar). Ningún commit después de la hora
+  límite: cuenta como entrega tardía.
 - **Última actualización:** 30/11/2026
 
 ## Resumen
@@ -13,6 +14,18 @@ en el mismo commit y añade una línea al registro del final.
 El entorno está listo y la cámara del portátil funciona dentro de Docker (probado en el portátil de
 Keltse). **Todavía no hay código de la práctica:** falta crear el paquete y los cuatro requisitos
 están sin empezar.
+
+## Calendario
+
+Quedan 13 días desde el 30/11. Dejamos el 13/12 solo como margen.
+
+| Hasta | Hito |
+|-------|------|
+| 03/12 | T0 cerrado: reparto, esqueleto del paquete, cámara en los dos portátiles, tablero impreso |
+| 07/12 | T1 (publicador) y T3 (calibración con la cámara de referencia) |
+| 10/12 | T2 (ingesta) y T4 (aplicar la calibración) |
+| 12/12 | T5: launch final, `colcon test`, README y revisión cruzada del código. **Último commit** |
+| 13/12 | Solo margen para imprevistos. Comprobar que el repo es accesible |
 
 ## Requisitos del enunciado
 
@@ -108,7 +121,8 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 
 ## Preguntas abiertas
 
-- [ ] **Fecha de entrega.**
+- [x] **Fecha de entrega:** 13/12/2026.
+- [ ] **Hora límite** del 13/12.
 - [ ] ¿Siguen existiendo los retos opcionales? El índice del enunciado nombra una «Parte 2» que no
   aparece en el documento.
 - [ ] «Un script en Python» y «un paquete propio»: lo interpretamos como un paquete con varios
@@ -118,7 +132,8 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 
 ## Siguientes pasos
 
-1. **Las dos:** cerrar el reparto de bloques y preguntar la fecha de entrega y las dudas de arriba.
+1. **Las dos:** cerrar el reparto de bloques y preguntar al profesor la hora límite y las dudas de
+   arriba.
 2. **Keltse:** arrancar Docker y comprobar que la imagen trae `camera_calibration`; si no, volver a
    construirla con `docker compose build desktop`.
 3. **Ane:** `git pull` y probar la cámara en su portátil siguiendo la sección de arriba.
@@ -133,4 +148,4 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 | 17/11 | Keltse | Cámara del portátil probada en Docker con `usbipd-win` |
 | 17/11 | Keltse | `camera_calibration` en los Dockerfiles y `docker-compose.camara.yml` |
 | 17/11 | Keltse | Eliminados los ficheros `Zone.Identifier` |
-| 30/11 | Keltse | Creado `ESTADO.md` |
+| 30/11 | Keltse | Creado `ESTADO.md`. Fecha de entrega: 13/12 |
