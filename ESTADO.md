@@ -12,8 +12,24 @@ en el mismo commit y añade una línea al registro del final.
 ## Resumen
 
 El entorno está listo y la cámara del portátil funciona dentro de Docker (probado en el portátil de
-Keltse). **Todavía no hay código de la práctica:** falta crear el paquete y los cuatro requisitos
-están sin empezar.
+Keltse). El paquete `practica2_camera` ya existe, compila y pasa `colcon test`, pero está vacío:
+los cuatro requisitos están sin empezar.
+
+## Paquete `practica2_camera`
+
+```text
+ros_workspace/src/practica2_camera/
+├── package.xml          dependencias: rclpy, sensor_msgs, cv_bridge, usb_cam, camera_calibration…
+├── setup.py             instala launch/*.launch.py y config/*.yaml; aquí se registran los nodos
+├── launch/              T1 y launch final
+├── config/              parámetros de la cámara (T1) y YAML de calibración (T3)
+├── practica2_camera/    código Python: un fichero por nodo (T2, T4)
+└── test/                flake8, pep257 y copyright (este último desactivado)
+```
+
+Para añadir un nodo: crear `practica2_camera/<nodo>.py` con una función `main()` y registrarlo en
+`entry_points` de `setup.py` (hay un ejemplo comentado). Compilar con
+`colcon build --symlink-install --packages-select practica2_camera`.
 
 ## Calendario
 
@@ -49,11 +65,11 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] Añadir `docker-compose.camara.yml` para pasar la webcam al contenedor (Keltse, 17/11)
 - [x] Quitar los ficheros `*:Zone.Identifier` que impedían clonar en Windows (Keltse, 17/11)
 - [x] Cámara funcionando en Docker en el portátil de Keltse (17/11)
-- [ ] Comprobar que la imagen reconstruida trae `camera_calibration`
+- [x] Comprobar que la imagen reconstruida trae `camera_calibration` (Keltse, 30/11)
 - [ ] Cámara funcionando en el portátil de Ane
 - [ ] Elegir la cámara de referencia (la que se usa para calibrar y para las 10 imágenes finales)
 - [ ] Decidir quién hace el bloque A y quién el B
-- [ ] Crear el esqueleto del paquete `practica2_camera`
+- [x] Crear el esqueleto del paquete `practica2_camera` (Keltse, 30/11)
 - [ ] Imprimir el tablero de ajedrez, pegarlo en algo rígido y medir el lado del cuadrado
 
 ### Bloque A · Captura
@@ -134,11 +150,10 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 
 1. **Las dos:** cerrar el reparto de bloques y preguntar al profesor la hora límite y las dudas de
    arriba.
-2. **Keltse:** arrancar Docker y comprobar que la imagen trae `camera_calibration`; si no, volver a
-   construirla con `docker compose build desktop`.
-3. **Ane:** `git pull` y probar la cámara en su portátil siguiendo la sección de arriba.
-4. **Quien empiece:** crear el esqueleto del paquete para que cada una pueda trabajar en su rama.
-5. Imprimir el tablero para la calibración.
+2. **Ane:** `git pull` y probar la cámara en su portátil siguiendo la sección de arriba. Como la
+   imagen ha cambiado, tiene que reconstruirla (`docker compose build desktop`).
+3. **Cada una:** crear su rama (`feature/captura`, `feature/calibracion`) y empezar su bloque.
+4. Imprimir el tablero para la calibración.
 
 ## Registro
 
@@ -149,3 +164,4 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 | 17/11 | Keltse | `camera_calibration` en los Dockerfiles y `docker-compose.camara.yml` |
 | 17/11 | Keltse | Eliminados los ficheros `Zone.Identifier` |
 | 30/11 | Keltse | Creado `ESTADO.md`. Fecha de entrega: 13/12 |
+| 30/11 | Keltse | Esqueleto del paquete `practica2_camera`; `camera_calibration` confirmado en la imagen |

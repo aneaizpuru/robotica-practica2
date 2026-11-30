@@ -6,3 +6,8 @@ __pycache__/
 
 # Metadatos de Windows que se cuelan al copiar desde WSL
 *Zone.Identifier
+
+# Bags de ROS 2: se comparten por Drive, no por Git
+*.db3
+*.mcap
+bag_*/
