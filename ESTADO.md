@@ -53,7 +53,7 @@ Nota: 90% requisitos + 10% calidad de código. El enunciado actual no tiene part
 |---|-----------|-------|-------------|--------|
 | 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | Ane | ✅ Probado con la ELP |
 | 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | Ane | ✅ Probado con la ELP |
-| 3 | Calibrar con `camera_calibration` | T3 | Ane | 🟨 Launch listo (Keltse); falta calibrar con la ELP |
+| 3 | Calibrar con `camera_calibration` | T3 | Ane | ✅ Calibrada con la ELP |
 | 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
 
 Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
@@ -72,7 +72,7 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] Decidir quién hace el bloque A y quién el B: A Ane, B Keltse (30/11); revisado el 10/12, lo
   que necesita cámara pasa a Ane
 - [x] Crear el esqueleto del paquete `practica2_camera` (Keltse, 30/11)
-- [ ] Imprimir el tablero de ajedrez, pegarlo en algo rígido y medir el lado del cuadrado (Ane)
+- [x] Imprimir el tablero de ajedrez y medir el lado del cuadrado: 17 mm (Ane, 10/12)
 
 ### Bloque A · Captura y calibración (Ane, rama `feature/captura`)
 
@@ -81,7 +81,8 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] **T1** Probado con la ELP: 640×480 a unas 30 imágenes por segundo, enteras (10/12)
 - [x] **T2** Nodo `ImageIngestor`: 10 imágenes distintas, con umbral 3 (ruido medido con la escena
   quieta: 1,21 como máximo). Probado con la ELP (10/12)
-- [ ] **T3** Calibrar con la ELP y guardar el `ost.yaml` como `config/camera_calibration.yaml`
+- [x] **T3** Calibrada con la ELP y guardada en `config/camera_calibration.yaml` (10/12). Error medio de
+  1,5 píxeles: la corrección puede ser imprecisa en los bordes
 - [ ] Grabar un bag con la ELP y pasárselo a Keltse por Drive
 
 ### Bloque B · Corrección de la distorsión (Keltse, rama `feature/calibracion`)
@@ -165,8 +166,9 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 
 ## Siguientes pasos
 
-1. **Ane:** imprimir el tablero, calibrar (T3) y grabar el bag.
-2. **Keltse:** README y, con el bag y el YAML de Ane, la prueba real de T4.
+1. **Ane:** grabar el bag, launch final y captura de `rqt_graph`.
+2. **Keltse:** arreglar `calibrar_camara.launch.py`, que se cierra al arrancar: falta remapear
+   `camera/set_camera_info` a `/usb_cam/usb_cam/set_camera_info`. README y, con el bag y el YAML de Ane, la prueba real de T4.
 
 ## Registro
 
@@ -183,3 +185,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 10/12 | Ane | Reparto revisado: la cámara es la ELP de Ane; T3 pasa a Ane |
 | 10/12 | Ane | T1: `publicar_camara.launch.py` y `config/usb_cam.yaml`, probados con la ELP |
 | 10/12 | Ane | T2: nodo `ImageIngestor` y filtro de imágenes distintas, con tests |
+| 10/12 | Ane | T3: cámara calibrada (`config/camera_calibration.yaml`) |
