@@ -31,6 +31,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'image_ingestor = practica2_camera.image_ingestor:main',
             'image_undistorter = practica2_camera.image_undistorter:main',
         ],
     },

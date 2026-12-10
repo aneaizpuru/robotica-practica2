@@ -13,7 +13,8 @@ en el mismo commit y añade una línea al registro del final.
 ## Resumen
 
 El paquete `practica2_camera` compilaba y pasaba `colcon test` el 30/11, con el nodo que aplica la
-calibración (T4) escrito y probado. El launch de la cámara (T1) funciona con la ELP.
+calibración (T4) escrito y probado. El launch de la cámara (T1) y el nodo
+que guarda 10 imágenes (T2) funcionan con la ELP.
 La cámara de referencia es la **ELP USB Camera Module de Ane**, así que todo lo que necesita cámara
 es de Ane. En su portátil llega entera a Docker con `usbipd-win`, pero solo en MJPEG.
 
@@ -51,7 +52,7 @@ Nota: 90% requisitos + 10% calidad de código. El enunciado actual no tiene part
 | # | Requisito | Tarea | Responsable | Estado |
 |---|-----------|-------|-------------|--------|
 | 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | Ane | ✅ Probado con la ELP |
-| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | Ane | ⬜ Sin empezar |
+| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | Ane | ✅ Probado con la ELP |
 | 3 | Calibrar con `camera_calibration` | T3 | Ane | 🟨 Launch listo (Keltse); falta calibrar con la ELP |
 | 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
 
@@ -78,7 +79,8 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] **T1** Launch `publicar_camara.launch.py`: `usb_cam` + `rqt_image_view`, con la configuración en
   `config/usb_cam.yaml`
 - [x] **T1** Probado con la ELP: 640×480 a unas 30 imágenes por segundo, enteras (10/12)
-- [ ] **T2** Nodo `ImageIngestor`: 10 imágenes distintas, umbral justificado midiendo el ruido
+- [x] **T2** Nodo `ImageIngestor`: 10 imágenes distintas, con umbral 3 (ruido medido con la escena
+  quieta: 1,21 como máximo). Probado con la ELP (10/12)
 - [ ] **T3** Calibrar con la ELP y guardar el `ost.yaml` como `config/camera_calibration.yaml`
 - [ ] Grabar un bag con la ELP y pasárselo a Keltse por Drive
 
@@ -163,7 +165,7 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 
 ## Siguientes pasos
 
-1. **Ane:** T2, imprimir el tablero, calibrar (T3) y grabar el bag.
+1. **Ane:** imprimir el tablero, calibrar (T3) y grabar el bag.
 2. **Keltse:** README y, con el bag y el YAML de Ane, la prueba real de T4.
 
 ## Registro
@@ -180,3 +182,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 30/11 | Keltse | ⚠️ Con `usbipd-win` la webcam da imágenes cortadas: bloquea T1 y T3 con cámara real |
 | 10/12 | Ane | Reparto revisado: la cámara es la ELP de Ane; T3 pasa a Ane |
 | 10/12 | Ane | T1: `publicar_camara.launch.py` y `config/usb_cam.yaml`, probados con la ELP |
+| 10/12 | Ane | T2: nodo `ImageIngestor` y filtro de imágenes distintas, con tests |
