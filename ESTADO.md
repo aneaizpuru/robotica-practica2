@@ -83,7 +83,7 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
   quieta: 1,21 como máximo). Probado con la ELP (10/12)
 - [x] **T3** Calibrada con la ELP y guardada en `config/camera_calibration.yaml` (10/12). Error medio de
   1,5 píxeles: la corrección puede ser imprecisa en los bordes
-- [ ] Grabar un bag con la ELP y pasárselo a Keltse por Drive
+- [x] Grabar un bag con la ELP y pasárselo a Keltse por Drive (10/12)
 
 ### Bloque B · Corrección de la distorsión (Keltse, rama `feature/calibracion`)
 
@@ -98,7 +98,8 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 
 ### T5 · Cierre (conjunta)
 
-- [ ] Launch final que arranque todo y captura de `rqt_graph` (Ane)
+- [x] Launch final `practica2.launch.py` y captura de `rqt_graph` en `pictures/rqt_graph.png`
+  (Ane, 10/12)
 - [ ] `colcon test` en verde (`ament_flake8`, `ament_pep257`) (Keltse)
 - [ ] README de la práctica: cómo conectar la cámara, cómo lanzar cada parte, cómo se calibró
   (Keltse)
@@ -166,7 +167,7 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 
 ## Siguientes pasos
 
-1. **Ane:** grabar el bag, launch final y captura de `rqt_graph`.
+1. **Ane:** revisión cruzada, unir las ramas en `main` y dar acceso al profesor.
 2. **Keltse:** arreglar `calibrar_camara.launch.py`, que se cierra al arrancar: falta remapear
    `camera/set_camera_info` a `/usb_cam/usb_cam/set_camera_info`. README y, con el bag y el YAML de Ane, la prueba real de T4.
 
@@ -186,3 +187,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 10/12 | Ane | T1: `publicar_camara.launch.py` y `config/usb_cam.yaml`, probados con la ELP |
 | 10/12 | Ane | T2: nodo `ImageIngestor` y filtro de imágenes distintas, con tests |
 | 10/12 | Ane | T3: cámara calibrada (`config/camera_calibration.yaml`) |
+| 10/12 | Ane | T5: launch final y captura de `rqt_graph`; bag para Keltse en Drive |
