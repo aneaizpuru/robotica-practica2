@@ -5,17 +5,17 @@ en el mismo commit y añade una línea al registro del final.
 
 - **Planning completo:** <https://claude.ai/artifact/XwhAGk7mzZ3qnNyAaRYtqp>
 - **Repositorio:** <https://github.com/aneaizpuru/robotica-practica2>
-- **Fecha de entrega:** **13/12/2026** (hora sin confirmar). Ningún commit después de la hora
-  límite: cuenta como entrega tardía.
-- **Última actualización:** 30/11/2026
+- **Fecha de entrega:** hito interno, **domingo 13/12/2026**. Moodle marca el lunes 14/12 a las
+  23:59 y el aviso del 16/11 dice «domingo 14», que no existe. Un commit fuera de plazo limita la
+  nota al 75%.
+- **Última actualización:** 10/12/2026
 
 ## Resumen
 
-El paquete `practica2_camera` compila y pasa `colcon test`. El nodo que aplica la calibración
-(T4) está escrito y probado. ⚠️ **Bloqueo:** la cámara del portátil no llega bien a Docker en
-Windows. `usbipd-win` crea `/dev/video0`, pero de cada imagen solo llegan las primeras ~20 filas
-(ver «Cómo arrancar la cámara»). Hay que decidir cómo seguir antes de calibrar (T3) y de hacer T1
-y T2 con imágenes reales.
+El paquete `practica2_camera` compilaba y pasaba `colcon test` el 30/11, con el nodo que aplica la
+calibración (T4) escrito y probado. El launch de la cámara (T1) funciona con la ELP.
+La cámara de referencia es la **ELP USB Camera Module de Ane**, así que todo lo que necesita cámara
+es de Ane. En su portátil llega entera a Docker con `usbipd-win`, pero solo en MJPEG.
 
 ## Paquete `practica2_camera`
 
@@ -35,15 +35,14 @@ Para añadir un nodo: crear `practica2_camera/<nodo>.py` con una función `main(
 
 ## Calendario
 
-Quedan 13 días desde el 30/11. Dejamos el 13/12 solo como margen.
+Replanificado el 10/12.
 
 | Hasta | Hito |
 |-------|------|
-| 03/12 | T0 cerrado: reparto, esqueleto del paquete, cámara en los dos portátiles, tablero impreso |
-| 07/12 | T1 (publicador) y T3 (calibración con la cámara de referencia) |
-| 10/12 | T2 (ingesta) y T4 (aplicar la calibración) |
-| 12/12 | T5: launch final, `colcon test`, README y revisión cruzada del código. **Último commit** |
-| 13/12 | Solo margen para imprevistos. Comprobar que el repo es accesible |
+| 10/12 | ELP funcionando en Docker (o plan B: PC del laboratorio) y T1 |
+| 11/12 | T2 (ingesta), T3 (calibración) y bag para Keltse |
+| 12/12 | T4 con la calibración real y T5: launch final, `colcon test`, README y revisión cruzada |
+| 13/12 | Margen para imprevistos. **Último commit** y comprobar que el repo es accesible |
 
 ## Requisitos del enunciado
 
@@ -51,10 +50,10 @@ Nota: 90% requisitos + 10% calidad de código. El enunciado actual no tiene part
 
 | # | Requisito | Tarea | Responsable | Estado |
 |---|-----------|-------|-------------|--------|
-| 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | A · Ane | ⚠️ Bloqueado por la cámara |
-| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | A · Ane | ⬜ Sin empezar |
-| 3 | Calibrar con `camera_calibration` | T3 | B · Keltse | 🟨 Launch listo; falta calibrar (bloqueado por la cámara) |
-| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | B · Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
+| 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | Ane | ✅ Probado con la ELP |
+| 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | Ane | ⬜ Sin empezar |
+| 3 | Calibrar con `camera_calibration` | T3 | Ane | 🟨 Launch listo (Keltse); falta calibrar con la ELP |
+| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
 
 Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 
@@ -66,38 +65,40 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 - [x] Añadir `camera_calibration` a los Dockerfiles (Keltse, 17/11)
 - [x] Añadir `docker-compose.camara.yml` para pasar la webcam al contenedor (Keltse, 17/11)
 - [x] Quitar los ficheros `*:Zone.Identifier` que impedían clonar en Windows (Keltse, 17/11)
-- [ ] ⚠️ Cámara funcionando en Docker en el portátil de Keltse: aparece `/dev/video0`, pero las
-  imágenes llegan cortadas (30/11)
 - [x] Comprobar que la imagen reconstruida trae `camera_calibration` (Keltse, 30/11)
-- [ ] Cámara funcionando en el portátil de Ane
-- [ ] Elegir la cámara de referencia (la que se usa para calibrar y para las 10 imágenes finales)
-- [x] Decidir quién hace el bloque A y quién el B: A Ane, B Keltse (30/11)
+- [x] Cámara ELP funcionando en Docker en el portátil de Ane (10/12)
+- [x] Elegir la cámara de referencia: ELP USB Camera Module, de Ane (10/12)
+- [x] Decidir quién hace el bloque A y quién el B: A Ane, B Keltse (30/11); revisado el 10/12, lo
+  que necesita cámara pasa a Ane
 - [x] Crear el esqueleto del paquete `practica2_camera` (Keltse, 30/11)
-- [ ] Imprimir el tablero de ajedrez, pegarlo en algo rígido y medir el lado del cuadrado
+- [ ] Imprimir el tablero de ajedrez, pegarlo en algo rígido y medir el lado del cuadrado (Ane)
 
-### Bloque A · Captura
+### Bloque A · Captura y calibración (Ane, rama `feature/captura`)
 
-- [ ] **T1** Launch con `usb_cam` + `rqt_image_view`, con la configuración en `config/`
+- [x] **T1** Launch `publicar_camara.launch.py`: `usb_cam` + `rqt_image_view`, con la configuración en
+  `config/usb_cam.yaml`
+- [x] **T1** Probado con la ELP: 640×480 a unas 30 imágenes por segundo, enteras (10/12)
 - [ ] **T2** Nodo `ImageIngestor`: 10 imágenes distintas, umbral justificado midiendo el ruido
+- [ ] **T3** Calibrar con la ELP y guardar el `ost.yaml` como `config/camera_calibration.yaml`
+- [ ] Grabar un bag con la ELP y pasárselo a Keltse por Drive
 
-### Bloque B · Calibración (Keltse, rama `feature/calibracion`)
+### Bloque B · Corrección de la distorsión (Keltse, rama `feature/calibracion`)
 
 - [x] **T3** Launch `calibrar_camara.launch.py` con el tamaño del tablero como argumento
-- [ ] **T3** Calibrar con la cámara de referencia y guardar el `ost.yaml` como
-  `config/camera_calibration.yaml`
 - [x] **T4** Clase `CalibrationParameters`: lee y valida el YAML del calibrador (con tests)
 - [x] **T4** Nodo `ImageUndistorter`: convierte con `cv_bridge`, corrige con
   `initUndistortRectifyMap` + `remap` y publica `/image_undistorted`
 - [x] **T4** Launch `corregir_distorsion.launch.py` con el nodo y `rqt_image_view`
 - [x] **T4** Probado con la webcam y una calibración inventada: recibe de `/usb_cam/image_raw` y
   publica la imagen corregida (30/11)
-- [ ] **T4** Probarlo con la calibración real y guardar una comparación original/corregida
+- [ ] **T4** Probarlo con el bag y la calibración de Ane y guardar una comparación original/corregida
 
 ### T5 · Cierre (conjunta)
 
-- [ ] Launch final que arranque todo y captura de `rqt_graph`
-- [ ] `colcon test` en verde (`ament_flake8`, `ament_pep257`)
+- [ ] Launch final que arranque todo y captura de `rqt_graph` (Ane)
+- [ ] `colcon test` en verde (`ament_flake8`, `ament_pep257`) (Keltse)
 - [ ] README de la práctica: cómo conectar la cámara, cómo lanzar cada parte, cómo se calibró
+  (Keltse)
 - [ ] Revisar los autores de los commits y que el repo sea accesible para el profesor
 
 ## Contrato entre bloques
@@ -105,7 +106,7 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 | Elemento | Formato | Produce | Usa |
 |----------|---------|---------|-----|
 | Imagen en crudo | `/usb_cam/image_raw`, `sensor_msgs/Image`, 640×480, `bgr8` al convertir | A | A y B |
-| Calibración | `config/camera_calibration.yaml` (el `ost.yaml` del calibrador) | B | B |
+| Calibración | `config/camera_calibration.yaml` (el `ost.yaml` del calibrador) | A | B |
 | Imagen corregida | `/image_undistorted`, `sensor_msgs/Image` | B | visor |
 | Imágenes guardadas | Carpeta por parámetro, `imagen_00.png` … `imagen_09.png` | A | entrega |
 
@@ -133,7 +134,7 @@ Para devolver la cámara a Windows: `usbipd detach --busid <BUSID>`.
 | Persona | Sistema | BUSID | ¿Funciona en Docker? |
 |---------|---------|-------|----------------------|
 | Keltse | Windows 11 | `1-6` | ⚠️ Llegan imágenes, pero cortadas: solo las primeras 5–25 filas de 480 |
-| Ane | ? | ? | ⬜ Sin probar |
+| Ane (ELP) | Windows 11 | `1-2` | ✅ En MJPEG; en YUYV llega cortada |
 
 ⚠️ **Problema con `usbipd-win` (30/11):** las webcams envían por transferencias USB isócronas, que
 `usbipd` no reenvía bien a WSL (`dmesg` muestra `vhci_hcd: urb->status -104`). Probado sin éxito:
@@ -142,26 +143,19 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 
 ## Decisiones tomadas
 
-- Cámara del portátil en lugar de la del laboratorio (permitido por el profesor).
+- Cámara propia (ELP) en lugar de la del laboratorio (el profesor permitía usar la del portátil).
 - Un único paquete Python con un nodo por fichero.
-- Una sola cámara de referencia para los resultados finales; la otra persona puede trabajar con un
-  bag grabado con ella (`ros2 bag record /usb_cam/image_raw /usb_cam/camera_info`). Los bags no
-  van a Git.
+- Cámara de referencia: la ELP de Ane. Keltse no necesita cámara: trabaja con un bag grabado con
+  ella (`ros2 bag record /usb_cam/image_raw /usb_cam/camera_info`). Los bags no van a Git.
 - `usb_cam` se lanza con `namespace='usb_cam'` para que publique en `/usb_cam/image_raw`.
 - OpenCV de la imagen: 4.6.0.
 - Sin líneas `Co-Authored-By` en los commits: no puede haber contribuidores externos.
 
 ## Preguntas abiertas
 
-- [ ] ⚠️ **Cómo usar la cámara del portátil desde Windows.** Con `usbipd-win` llegan imágenes
-  cortadas. Opciones: Linux nativo (portátil de Ane o arranque desde USB), los PCs del
-  laboratorio, o un puente que capture en Windows y publique en ROS. El puente no usa
-  `usb_cam`, que es el requisito 1, así que habría que preguntar al profesor si lo acepta.
-
-- [x] **Fecha de entrega:** 13/12/2026.
-- [ ] **Hora límite** del 13/12.
-- [ ] ¿Siguen existiendo los retos opcionales? El índice del enunciado nombra una «Parte 2» que no
-  aparece en el documento.
+- [x] **Cómo usar la cámara desde Windows.** Resuelto con la ELP: `usbipd-win` y MJPEG.
+- [x] **Fecha de entrega:** 13/12/2026 como hito interno (ver arriba).
+- [x] ¿Siguen existiendo los retos opcionales? No: el profesor los quitó (avisos del 09/11 y 16/11).
 - [ ] «Un script en Python» y «un paquete propio»: lo interpretamos como un paquete con varios
   nodos.
 - [ ] «Crear un publicador con `usb_cam`»: lo interpretamos como lanzar y configurar `usb_cam`
@@ -169,12 +163,8 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 
 ## Siguientes pasos
 
-1. **Las dos:** cerrar el reparto de bloques y preguntar al profesor la hora límite y las dudas de
-   arriba.
-2. **Ane:** `git pull` y probar la cámara en su portátil siguiendo la sección de arriba. Como la
-   imagen ha cambiado, tiene que reconstruirla (`docker compose build desktop`).
-3. **Cada una:** crear su rama (`feature/captura`, `feature/calibracion`) y empezar su bloque.
-4. Imprimir el tablero para la calibración.
+1. **Ane:** T2, imprimir el tablero, calibrar (T3) y grabar el bag.
+2. **Keltse:** README y, con el bag y el YAML de Ane, la prueba real de T4.
 
 ## Registro
 
@@ -188,3 +178,5 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 30/11 | Keltse | Esqueleto del paquete `practica2_camera`; `camera_calibration` confirmado en la imagen |
 | 30/11 | Keltse | Reparto: A Ane, B Keltse. T4 hecho (`ImageUndistorter`) y launch de calibración |
 | 30/11 | Keltse | ⚠️ Con `usbipd-win` la webcam da imágenes cortadas: bloquea T1 y T3 con cámara real |
+| 10/12 | Ane | Reparto revisado: la cámara es la ELP de Ane; T3 pasa a Ane |
+| 10/12 | Ane | T1: `publicar_camara.launch.py` y `config/usb_cam.yaml`, probados con la ELP |

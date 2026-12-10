@@ -1,0 +1,14 @@
+# Configuración de usb_cam para la cámara de referencia (ELP USB Camera Module).
+# El dispositivo (video_device) no está aquí: se elige al lanzar publicar_camara.launch.py.
+/**:
+  ros__parameters:
+    # La calibración solo vale para esta resolución: si se cambia, hay que volver a calibrar.
+    image_width: 640
+    image_height: 480
+    framerate: 30.0
+    # La cámara envía MJPEG (comprimido), que ocupa menos ancho de banda USB que yuyv, y
+    # usb_cam lo descomprime y publica en rgb8.
+    pixel_format: "mjpeg2rgb"
+    io_method: "mmap"
+    frame_id: "usb_cam"
+    camera_name: "elp_usb_camera"
