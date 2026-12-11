@@ -54,7 +54,7 @@ Nota: 90% requisitos + 10% calidad de código. El enunciado actual no tiene part
 | 1 | Publicador que muestre las imágenes con `usb_cam` | T1 | Ane | ✅ Probado con la ELP |
 | 2 | Suscriptor que guarde 10 imágenes seguidas y distintas | T2 | Ane | ✅ Probado con la ELP |
 | 3 | Calibrar con `camera_calibration` | T3 | Ane | ✅ Calibrada con la ELP |
-| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | Keltse | 🟨 Nodo hecho y probado; falta la calibración real |
+| 4 | Aplicar la calibración con OpenCV, convirtiendo con `cv_bridge` | T4 | Keltse | ✅ Probado con el bag de la ELP y la calibración real |
 
 Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 
@@ -99,8 +99,13 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
   publica la imagen corregida (30/11)
 - [x] **T4** Nodo `UndistortionComparison`: empareja original y corregida por marca de tiempo y
   guarda las dos lado a lado (Keltse, 11/12)
-- [ ] **T4** Probarlo con el bag y la calibración de Ane y guardar la comparación en
-  `pictures/comparacion_distorsion.png`
+- [x] **T4** Probado con `bag_elp` y la calibración de Ane; comparación guardada en
+  `pictures/comparacion_distorsion.png` (Keltse, 11/12). Resultados:
+  - Rectitud: en 98 parejas con el tablero detectado (8×6 esquinas), la desviación media de las
+    filas y columnas de esquinas respecto a una recta baja de 0,107 px a 0,076 px (−29 %). La
+    mejora es pequeña porque el tablero está en el centro, donde la distorsión es menor.
+  - Coste: unos 4 ms por imagen (`cv_bridge` + `remap` + `cv_bridge`), frente a 7,7 ms de
+    `cv2.undistort` solo; da para unas 250 imágenes/s, de sobra para los 30 de la cámara.
 
 ### T5 · Cierre (conjunta)
 
@@ -197,3 +202,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 10/12 | Ane | T5: launch final y captura de `rqt_graph`; bag para Keltse en Drive |
 | 11/12 | Keltse | Arreglado `calibrar_camara.launch.py` (remapeo del servicio) y nodo de comparación de T4 |
 | 11/12 | Keltse | `colcon test` en verde con el código de las dos |
+| 11/12 | Keltse | T4 probado con el bag: comparación en `pictures/` y medida de rectitud y coste |
