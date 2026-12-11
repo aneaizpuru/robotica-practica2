@@ -113,8 +113,10 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
   (Ane, 10/12)
 - [x] `colcon test` en verde con todo el código: 11 tests, 0 fallos, 1 desactivado (copyright)
   (Keltse, 11/12)
-- [ ] README de la práctica: cómo conectar la cámara, cómo lanzar cada parte, cómo se calibró
-  (Keltse)
+- [x] README de la práctica en la raíz: requisitos, cámara, uso, calibración y resultados. El
+  README del entorno pasa a `docs/ENTORNO.md` (Keltse, 11/12)
+- [ ] Revisión del README por Ane (sobre todo la parte de T1, T2 y T3)
+- [ ] Decidir si se suben las 10 imágenes capturadas como prueba del requisito 2
 - [ ] Revisar los autores de los commits y que el repo sea accesible para el profesor
 
 ## Contrato entre bloques
@@ -203,3 +205,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 11/12 | Keltse | Arreglado `calibrar_camara.launch.py` (remapeo del servicio) y nodo de comparación de T4 |
 | 11/12 | Keltse | `colcon test` en verde con el código de las dos |
 | 11/12 | Keltse | T4 probado con el bag: comparación en `pictures/` y medida de rectitud y coste |
+| 11/12 | Keltse | README de la práctica; README del entorno movido a `docs/ENTORNO.md` |
