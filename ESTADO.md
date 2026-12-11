@@ -8,7 +8,7 @@ en el mismo commit y añade una línea al registro del final.
 - **Fecha de entrega:** hito interno, **domingo 13/12/2026**. Moodle marca el lunes 14/12 a las
   23:59 y el aviso del 16/11 dice «domingo 14», que no existe. Un commit fuera de plazo limita la
   nota al 75%.
-- **Última actualización:** 10/12/2026
+- **Última actualización:** 11/12/2026
 
 ## Resumen
 
@@ -88,19 +88,26 @@ Leyenda: ⬜ sin empezar · 🟨 en curso · ✅ hecho · ⚠️ bloqueado
 ### Bloque B · Corrección de la distorsión (Keltse, rama `feature/calibracion`)
 
 - [x] **T3** Launch `calibrar_camara.launch.py` con el tamaño del tablero como argumento
+- [x] **T3** Arreglado el cierre al arrancar: se remapea `camera/set_camera_info` a
+  `/usb_cam/usb_cam/set_camera_info` y se pasa `--no-service-check` para poder calibrar desde un
+  bag. Lado por defecto: 17 mm (Keltse, 11/12)
 - [x] **T4** Clase `CalibrationParameters`: lee y valida el YAML del calibrador (con tests)
 - [x] **T4** Nodo `ImageUndistorter`: convierte con `cv_bridge`, corrige con
   `initUndistortRectifyMap` + `remap` y publica `/image_undistorted`
 - [x] **T4** Launch `corregir_distorsion.launch.py` con el nodo y `rqt_image_view`
 - [x] **T4** Probado con la webcam y una calibración inventada: recibe de `/usb_cam/image_raw` y
   publica la imagen corregida (30/11)
-- [ ] **T4** Probarlo con el bag y la calibración de Ane y guardar una comparación original/corregida
+- [x] **T4** Nodo `UndistortionComparison`: empareja original y corregida por marca de tiempo y
+  guarda las dos lado a lado (Keltse, 11/12)
+- [ ] **T4** Probarlo con el bag y la calibración de Ane y guardar la comparación en
+  `pictures/comparacion_distorsion.png`
 
 ### T5 · Cierre (conjunta)
 
 - [x] Launch final `practica2.launch.py` y captura de `rqt_graph` en `pictures/rqt_graph.png`
   (Ane, 10/12)
-- [ ] `colcon test` en verde (`ament_flake8`, `ament_pep257`) (Keltse)
+- [x] `colcon test` en verde con todo el código: 11 tests, 0 fallos, 1 desactivado (copyright)
+  (Keltse, 11/12)
 - [ ] README de la práctica: cómo conectar la cámara, cómo lanzar cada parte, cómo se calibró
   (Keltse)
 - [ ] Revisar los autores de los commits y que el repo sea accesible para el profesor
@@ -188,3 +195,5 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 10/12 | Ane | T2: nodo `ImageIngestor` y filtro de imágenes distintas, con tests |
 | 10/12 | Ane | T3: cámara calibrada (`config/camera_calibration.yaml`) |
 | 10/12 | Ane | T5: launch final y captura de `rqt_graph`; bag para Keltse en Drive |
+| 11/12 | Keltse | Arreglado `calibrar_camara.launch.py` (remapeo del servicio) y nodo de comparación de T4 |
+| 11/12 | Keltse | `colcon test` en verde con el código de las dos |

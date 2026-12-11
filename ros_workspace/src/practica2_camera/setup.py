@@ -33,6 +33,7 @@ setup(
         'console_scripts': [
             'image_ingestor = practica2_camera.image_ingestor:main',
             'image_undistorter = practica2_camera.image_undistorter:main',
+            'undistortion_comparison = practica2_camera.undistortion_comparison:main',
         ],
     },
 )
