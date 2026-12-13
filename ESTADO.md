@@ -8,15 +8,36 @@ en el mismo commit y añade una línea al registro del final.
 - **Fecha de entrega:** hito interno, **domingo 13/12/2026**. Moodle marca el lunes 14/12 a las
   23:59 y el aviso del 16/11 dice «domingo 14», que no existe. Un commit fuera de plazo limita la
   nota al 75%.
-- **Última actualización:** 11/12/2026
+- **Última actualización:** 13/12/2026
 
 ## Resumen
 
-El paquete `practica2_camera` compilaba y pasaba `colcon test` el 30/11, con el nodo que aplica la
-calibración (T4) escrito y probado. El launch de la cámara (T1) y el nodo
-que guarda 10 imágenes (T2) funcionan con la ELP.
-La cámara de referencia es la **ELP USB Camera Module de Ane**, así que todo lo que necesita cámara
-es de Ane. En su portátil llega entera a Docker con `usbipd-win`, pero solo en MJPEG.
+Los cuatro requisitos están hechos y probados, el paquete compila y `colcon test` pasa (11 tests,
+0 fallos). La cámara de referencia es la **ELP USB Camera Module de Ane**; en su portátil llega
+entera a Docker con `usbipd-win`, pero solo en MJPEG.
+
+## Revisión final (13/12)
+
+Comprobado:
+
+- `colcon build` y `colcon test` sobre la rama `feature/captura`: 11 tests, 0 fallos, 1 desactivado.
+- Todos los enlaces del README apuntan a ficheros que existen.
+- Ningún commit lleva `Co-Authored-By`. Commits: 6 de Keltse y 6 de Ane (contando el inicial).
+- T4 con el bag: probado el 11/12 (ver bloque B).
+- T2 con el bag: el nodo acepta solo 1 imagen, y es lo correcto: la escena del bag está quieta
+  (diferencia máxima entre imágenes 0,85, por debajo del ruido de 1,21 y del umbral de 3). T2 se
+  probó con la cámara en directo.
+
+Antes de entregar:
+
+- [ ] ⚠️ **Unir `feature/captura` en `main`.** `main` en GitHub se quedó en el commit de Ane del
+  10/12: le faltan los commits de Keltse del 11/12 (launch de calibración, comparación de T4,
+  README). El profesor verá `main`.
+- [ ] ⚠️ **Dar acceso al profesor.** El repo es privado; solo Ane, como propietaria, puede añadirle
+  como colaborador.
+- [ ] ⚠️ **Comprobar en GitHub que cada commit aparece con la cuenta de su autora.** Los de Keltse
+  llevan `k.santisteban@opendeusto.es` y los de Ane `aizpuru.ane@gmail.com`; si ese email no está
+  verificado en la cuenta de GitHub, el commit no se atribuye a nadie.
 
 ## Paquete `practica2_camera`
 
@@ -206,3 +227,4 @@ dar la cámara por buena hay que mirar una imagen entera, no solo que el topic p
 | 11/12 | Keltse | `colcon test` en verde con el código de las dos |
 | 11/12 | Keltse | T4 probado con el bag: comparación en `pictures/` y medida de rectitud y coste |
 | 11/12 | Keltse | README de la práctica; README del entorno movido a `docs/ENTORNO.md` |
+| 13/12 | Keltse | Revisión final: build y tests en verde, enlaces del README, T2 comprobado con el bag; pendiente unir en `main` y dar acceso |
